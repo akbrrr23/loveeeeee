@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>untuk rizkya yusriyati 💗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #ffdde1 0%, #f9c9d4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* animasi hati berjatuhan */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: floatHeart 8s linear infinite;
+            color: #ff4d6d;
+            user-select: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0.6);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* container utama slider */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            min-height: 600px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            border-radius: 56px;
+            box-shadow: 0 25px 45px rgba(255, 75, 110, 0.3), 0 0 0 1px rgba(255, 215, 225, 0.6);
+            overflow: hidden;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .slides-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px 32px;
+            width: 100%;
+            height: 100%;
+            animation: fadeSlide 0.5s ease;
+            background: rgba(255, 248, 250, 0.9);
+            border-radius: 56px;
+            backdrop-filter: blur(4px);
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* slide 1 - pin lock */
+        .pin-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 520px;
+            text-align: center;
+        }
+
+        .lock-icon {
+            font-size: 64px;
+            background: linear-gradient(135deg, #ff99b6, #ff4d6d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 24px;
+        }
+
+        .pin-title {
+            font-size: 28px;
+            font-weight: 600;
+            background: linear-gradient(120deg, #c9184a, #ff758f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .pin-sub {
+            color: #a13e54;
+            font-weight: 500;
+            margin-bottom: 32px;
+            background: rgba(255, 220, 230, 0.8);
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-size: 14px;
+        }
+
+        .pin-input-area {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .pin-digit {
+            width: 65px;
+            height: 75px;
+            background: white;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #b13e5c;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border: 1px solid #ffb7c7;
+            transition: 0.2s;
+        }
+
+        .pin-input {
+            background: rgba(255,240,243,0.9);
+            border: 2px solid #ffb7c7;
+            padding: 14px 20px;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 8px;
+            border-radius: 60px;
+            width: 220px;
+            outline: none;
+            color: #b13e5c;
+            font-family: monospace;
+        }
+
+        .pin-input:focus {
+            border-color: #ff4d6d;
+            box-shadow: 0 0 0 3px rgba(255,77,109,0.2);
+        }
+
+        .btn-unlock {
+            background: linear-gradient(95deg, #ff85a1, #ff4d6d);
+            border: none;
+            padding: 14px 44px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 18px rgba(199, 50, 80, 0.3);
+            margin-top: 16px;
+        }
+
+        .btn-unlock:hover {
+            transform: scale(1.02);
+            background: linear-gradient(95deg, #ff6b8f, #ff3360);
+            box-shadow: 0 10px 22px rgba(199, 50, 80, 0.4);
+        }
+
+        .error-msg {
+            color: #c9184a;
+            background: #ffe3e8;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 18px;
+            display: inline-block;
+        }
+
+        /* slide 2 & 3 umum */
+        .content-card {
+            max-width: 780px;
+            margin: 0 auto;
+            background: rgba(255, 250, 252, 0.85);
+            border-radius: 48px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 35px rgba(199, 60, 90, 0.12);
+            backdrop-filter: blur(2px);
+            border: 1px solid #ffe2ec;
+        }
+
+        .love-msg {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #3d1e2c;
+            font-weight: 500;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .love-msg p {
+            margin-bottom: 18px;
+        }
+
+        .question-highlight {
+            background: linear-gradient(120deg, #ffdfe6, #ffc0d0);
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #b13255;
+            margin: 12px 0 8px;
+        }
+
+        /* wrapper tombol */
+        .response-buttons {
+            position: relative;
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            margin: 28px 0 18px;
+            flex-wrap: wrap;
+            min-height: 100px;
+        }
+        
+        .response-btn {
+            border: none;
+            padding: 12px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .response-yes {
+            background: linear-gradient(135deg, #ff6b8b, #ff3b60);
+            color: white;
+            transition: 0.2s;
+        }
+        .response-yes:hover {
+            transform: scale(1.03);
+            background: linear-gradient(135deg, #ff5075, #ff1f48);
+            box-shadow: 0 12px 22px rgba(199, 50, 80, 0.3);
+        }
+        
+        /* tombol NO dengan efek memantul, tidak bisa dipencet */
+        .response-no {
+            background: #ffe2ea;
+            color: #b13e5c;
+            border: 1px solid #ffb0c2;
+            cursor: pointer;
+            transition: all 0.12s cubic-bezier(0.2, 1.2, 0.8, 1);
+            position: relative;
+            will-change: transform;
+        }
+        
+        .response-no.bounce-effect {
+            transform: translate(8px, -6px) rotate(2deg) scale(0.96);
+        }
+        
+        .response-no:active {
+            transform: translate(12px, -10px) rotate(3deg) scale(0.94);
+        }
+        
+        .response-feedback {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            background: #fff0f5;
+            display: inline-block;
+            width: auto;
+            padding: 6px 20px;
+            border-radius: 60px;
+            color: #bc5d7c;
+        }
+
+        .btn-group {
+            margin-top: 20px;
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #ffa5be;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 44px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #fff0f3;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #ff6b8b, #ff4d6d);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.02);
+        }
+
+        /* wishlist date styling */
+        .wishlist-area {
+            margin-top: 20px;
+            background: #fff6f9;
+            border-radius: 40px;
+            padding: 24px;
+            border-left: 8px solid #ff7b9c;
+        }
+        .wish-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b13e5c;
+        }
+        .wish-textarea {
+            width: 100%;
+            padding: 18px;
+            border-radius: 32px;
+            border: 2px solid #ffc0ce;
+            background: #fffbfd;
+            font-family: 'Inter', monospace;
+            font-size: 15px;
+            color: #2e1e26;
+            resize: vertical;
+            outline: none;
+            transition: 0.2s;
+            line-height: 1.5;
+        }
+        .wish-textarea:focus {
+            border-color: #ff6b8b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.2);
+        }
+        .wish-hint {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #b97f93;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .ss-message {
+            font-size: 13px;
+            background: #ffecf0;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: #c4456a;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 12px;
+            text-align: center;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+        .btn-save-wish {
+            background: #ff99b4;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            color: white;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .btn-save-wish:hover {
+            background: #ff7b9e;
+        }
+        .saved-feedback {
+            font-size: 12px;
+            color: #bc6f8c;
+        }
+        .big-feedback {
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b8b, #ff9eb5);
+            padding: 12px 24px;
+            border-radius: 60px;
+            margin-top: 16px;
+            color: white;
+            display: inline-block;
+            animation: bounce 0.6s ease;
+        }
+        @keyframes bounce {
+            0% { transform: scale(0.8); opacity: 0; }
+            80% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 680px) {
+            .slide { padding: 28px 20px; }
+            .pin-digit { width: 50px; height: 60px; font-size: 26px; }
+            .love-msg { font-size: 14px; }
+            .content-card { padding: 24px 18px; }
+            .response-btn { padding: 10px 28px; font-size: 16px; }
+            .response-buttons { gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="heart-bg" id="heartBg"></div>
+
+<div class="slider-container">
+    <div class="slides-wrapper">
+        <!-- slide 1: unlock pin -->
+        <div class="slide active" id="slide1">
+            <div class="pin-screen">
+                <div class="lock-icon">💗🔐</div>
+                <div class="pin-title">unlock secret pin</div>
+                <div class="pin-sub">masukkan sandi 6 digit untuk membaca hati</div>
+                <div class="pin-input-area">
+                    <div class="pin-digit" id="pinDisplay">●●●●●●</div>
+                </div>
+                <input type="password" id="pinInput" maxlength="6" class="pin-input" placeholder="000000" inputmode="numeric">
+                <button class="btn-unlock" id="unlockBtn">buka pesan rahasia ✨</button>
+                <div id="pinError" class="error-msg" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- slide 2: kata kata + tombol yes (mudah) dan no (memantul tapi gabisa dipencet) -->
+        <div class="slide" id="slide2">
+            <div class="content-card">
+                <div class="love-msg">
+                    <p>haiii my bidadari rizkya yusriyati, lucu jugaa yaa cerita kitaa inii kayak gaa espect bisa sampe diposisi inii, yang awalnya kita cuma orang asing yang udah ga saling kenal, tiba tiba kita dipertemukan lagii dimalam itu dan di hari ituu sama siapa<br>
+                    cobaa tebakkkk YAPPP, tidak lain tidak bukan si kuda lumping ituu teman kita berdua, tau gaa kehadiran kamu bikin warna baru buat akuu si anak liar inii hehehe, sejauh iniii udah banyak hal yang kita lewatin dari obrolan obrolan kecil kitaa sampai hal hal yang udah kita laluin sama sama, aku senang bisa denger cerita kamu, bisa cerita ke kamu, dan ada di hari hari kamuu<br>
+                    aku ngga mau janji yang berlebihan yang gaada ujungnya dan gaada kepastiannya,udah saatnya akuu bilang inii sama kamuu aku mau hubungan yang lebih dari ini sama kamu sama kaya dulu lagi, kita ngulang kisah ini lagi bedanya kita sekarang ada di versi yang lebih dewasa, masih banyak hal hal yang belum kita berdua lewatin, masih banyak tantangan tantangan yang bisa kita lewatin bareng bareng berdua sama kamuu,jadii sayaang...</p>
+                    <div class="question-highlight">💌 do you want to be my girlfriend again, my ex, my first experience?? 💌</div>
+                </div>
+                <div class="response-buttons" id="responseButtons">
+                    <button class="response-btn response-yes" id="yesButton">💖 YES 💖</button>
+                    <button class="response-btn response-no" id="noButton">💔 NO 💔</button>
+                </div>
+                <div id="responseFeedback" class="response-feedback" style="display: none;"></div>
+                <div class="btn-group">
+                    <button class="nav-btn" id="prevFrom2">⬅️ sebelumnya</button>
+                    <button class="nav-btn primary" id="nextTo3">lanjut ke wishlist date ➡️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- slide 3: wishlist date + kalimat ss -->
+        <div class="slide" id="slide3">
+            <div class="content-card">
+                <div class="love-msg">
+                    <p>📝💖 tulis wishlist date kita berdua (bebas kamu ingin ngapain aja nanti) 💖📝</p>
+                </div>
+                <div class="wishlist-area">
+                    <div class="wish-title">
+                        <span>✨ wishlist date ✨</span>
+                    </div>
+                    <textarea id="wishlistInput" class="wish-textarea" rows="6" placeholder=""></textarea>
+                    <div class="wish-hint">
+                        <span>💬 ketik bebas pakai keyboard — ini wishlist kamu yang sesungguhnya</span>
+                        <button class="btn-save-wish" id="saveWishlistBtn">💾 simpan wishlist</button>
+                    </div>
+                    <div class="ss-message">
+                        📸 ss acara whislist date kita sayaang terus kirim ke aku
+                    </div>
+                    <div id="wishSavedMsg" class="saved-feedback" style="margin-top: 10px; text-align: right;"></div>
+                </div>
+                <div class="btn-group" style="margin-top: 28px;">
+                    <button class="nav-btn" id="prevFrom3">⬅️ kembali ke kata cinta</button>
+                    <button class="nav-btn primary" id="restartBtn">💗 mulai dari awal (unlock pin) 💗</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // PIN: 310107
+    const CORRECT_PIN = "310107";
+    let currentSlide = 1;
+
+    const slide1 = document.getElementById('slide1');
+    const slide2 = document.getElementById('slide2');
+    const slide3 = document.getElementById('slide3');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const pinInput = document.getElementById('pinInput');
+    const pinError = document.getElementById('pinError');
+    const pinDisplaySpan = document.getElementById('pinDisplay');
+    
+    const prevFrom2 = document.getElementById('prevFrom2');
+    const nextTo3 = document.getElementById('nextTo3');
+    const prevFrom3 = document.getElementById('prevFrom3');
+    const restartBtn = document.getElementById('restartBtn');
+    
+    const wishlistInput = document.getElementById('wishlistInput');
+    const saveWishlistBtn = document.getElementById('saveWishlistBtn');
+    const wishSavedMsg = document.getElementById('wishSavedMsg');
+    
+    const yesButton = document.getElementById('yesButton');
+    const noButton = document.getElementById('noButton');
+    const responseFeedback = document.getElementById('responseFeedback');
+
+    // ========== TOMBOL NO: hanya memantul, tidak bisa memicu aksi apapun ==========
+    if (noButton) {
+        noButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            noButton.classList.add('bounce-effect');
+            setTimeout(() => {
+                if (noButton) noButton.classList.remove('bounce-effect');
+            }, 150);
+        });
+        
+        noButton.addEventListener('mouseenter', () => {
+            noButton.classList.add('bounce-effect');
+            setTimeout(() => {
+                if (noButton) noButton.classList.remove('bounce-effect');
+            }, 150);
+        });
+        noButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            noButton.classList.add('bounce-effect');
+            setTimeout(() => {
+                if (noButton) noButton.classList.remove('bounce-effect');
+            }, 150);
+        });
+    }
+
+    // ========== TOMBOL YES: tampilkan "lets the new journey sayaang!!" ==========
+    if (yesButton) {
+        yesButton.addEventListener('click', () => {
+            responseFeedback.style.display = 'block';
+            responseFeedback.innerHTML = '<span class="big-feedback">✨ lets the new journey sayaang!! ✨</span>';
+            responseFeedback.style.background = 'transparent';
+            responseFeedback.style.padding = '0';
+            for(let i=0;i<24;i++) setTimeout(() => generateFloatingHearts(), i*70);
+            if(noButton) {
+                noButton.style.opacity = '0.6';
+                noButton.style.pointerEvents = 'none';
+            }
+        });
+    }
+
+    function showSlide(slideNumber) {
+        slide1.classList.remove('active');
+        slide2.classList.remove('active');
+        slide3.classList.remove('active');
+        if (slideNumber === 1) slide1.classList.add('active');
+        if (slideNumber === 2) slide2.classList.add('active');
+        if (slideNumber === 3) slide3.classList.add('active');
+        currentSlide = slideNumber;
+        generateFloatingHearts();
+        
+        if (slideNumber === 2) {
+            responseFeedback.style.display = 'none';
+            responseFeedback.innerHTML = '';
+            if(noButton) {
+                noButton.style.opacity = '1';
+                noButton.style.pointerEvents = 'auto';
+            }
+        }
+        
+        if(slideNumber === 3) {
+            const savedWish = localStorage.getItem('myDateWishlist');
+            if(savedWish && wishlistInput) wishlistInput.value = savedWish;
+            if(wishSavedMsg) wishSavedMsg.innerText = '';
+        }
+    }
+
+    // validasi PIN dengan pesan error tanpa emot gembok
+    function validatePin() {
+        const enteredPin = pinInput.value.trim();
+        if (enteredPin === CORRECT_PIN) {
+            showSlide(2);
+            pinError.style.display = 'none';
+            pinInput.value = '';
+            pinDisplaySpan.innerText = '●●●●●●';
+            if(responseFeedback) responseFeedback.style.display = 'none';
+        } else {
+            pinError.innerText = 'coba lagi sesuai tanggal lahir kamu sayaang';
+            pinError.style.display = 'block';
+            pinError.style.transform = 'scale(1.02)';
+            setTimeout(() => { if(pinError) pinError.style.transform = ''; }, 300);
+            pinInput.value = '';
+            pinDisplaySpan.innerText = '●●●●●●';
+        }
+    }
+
+    pinInput.addEventListener('input', function(e) {
+        let val = e.target.value;
+        val = val.replace(/\D/g, '').slice(0,6);
+        pinInput.value = val;
+        let masked = '';
+        for(let i=0; i<val.length; i++) masked += '●';
+        for(let i=val.length; i<6; i++) masked += '●';
+        pinDisplaySpan.innerText = masked;
+        if(pinError.style.display === 'block') pinError.style.display = 'none';
+    });
+
+    unlockBtn.addEventListener('click', validatePin);
+    pinInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') validatePin(); });
+
+    prevFrom2.addEventListener('click', () => {
+        showSlide(1);
+        pinInput.value = '';
+        pinDisplaySpan.innerText = '●●●●●●';
+        pinError.style.display = 'none';
+        if(responseFeedback) responseFeedback.style.display = 'none';
+    });
+    nextTo3.addEventListener('click', () => { showSlide(3); });
+    prevFrom3.addEventListener('click', () => { showSlide(2); });
+    restartBtn.addEventListener('click', () => {
+        showSlide(1);
+        pinInput.value = '';
+        pinDisplaySpan.innerText = '●●●●●●';
+        pinError.style.display = 'none';
+        if(responseFeedback) responseFeedback.style.display = 'none';
+    });
+
+    if(saveWishlistBtn) {
+        saveWishlistBtn.addEventListener('click', () => {
+            const wishText = wishlistInput.value.trim();
+            if(wishText === "") {
+                wishSavedMsg.innerText = "💭 ayo tulis dulu wishlist date mu sayang...";
+                setTimeout(() => { if(wishSavedMsg) wishSavedMsg.innerText = ""; }, 2000);
+                return;
+            }
+            localStorage.setItem('myDateWishlist', wishText);
+            wishSavedMsg.innerText = "✅ wishlist date tersimpan! jangan lupa ss dan kirim ke aku ya 💗";
+            setTimeout(() => { if(wishSavedMsg) wishSavedMsg.innerText = ""; }, 3000);
+        });
+    }
+
+    function generateFloatingHearts() {
+        const container = document.getElementById('heartBg');
+        if(!container) return;
+        if(container.querySelectorAll('.heart').length > 55) return;
+        for(let i=0;i<3;i++) createHeart(container);
+    }
+    function createHeart(parent) {
+        const heartDiv = document.createElement('div');
+        heartDiv.classList.add('heart');
+        const symbols = ['❤️','💗','💖','🌸','💕','💓','💞','🌷','💘','💝'];
+        heartDiv.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+        heartDiv.style.fontSize = (Math.random()*24+18)+'px';
+        heartDiv.style.left = Math.random()*100+'%';
+        heartDiv.style.animationDuration = (Math.random()*5+5)+'s';
+        heartDiv.style.animationDelay = Math.random()*3+'s';
+        heartDiv.style.opacity = Math.random()*0.5+0.2;
+        parent.appendChild(heartDiv);
+        setTimeout(() => heartDiv.remove(), 9000);
+    }
+    setInterval(() => generateFloatingHearts(), 900);
+    for(let i=0;i<20;i++) setTimeout(() => generateFloatingHearts(), i*100);
+    
+    pinError.innerText = '';
+    pinError.style.display = 'none';
+    if(wishlistInput) wishlistInput.placeholder = "";
+    window.showSlide = showSlide;
+    showSlide(1);
+</script>
+</body>
+</html>
